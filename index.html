@@ -199,6 +199,13 @@ tr.st1 td{background:#eff6ff}#report{display:none}
 }.rk{padding:12px 14px;border-radius:12px;border:1px solid var(--s300);background:#fff;color:var(--s700);font-size:15px;font-weight:600;text-align:left;display:flex;gap:10px;align-items:center}
 .rk:hover{background:#eff6ff;border-color:#93c5fd}.rk.on{background:#eff6ff;border-color:var(--acc);color:#1e3a8a}
 .rk i{width:26px;height:26px;border-radius:50%;border:2px solid var(--s300);background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;flex:none;color:#fff}.rk.on i{background:var(--acc);border-color:var(--acc)}
+.chart .r{grid-template-columns:150px 1fr 40px 124px;padding:7px 8px;border-radius:10px}
+.chart .r.pri{background:#f5f0ff}
+.pbtn{padding:6px 10px;border-radius:9px;border:2px solid #7c3aed;background:#fff;color:#6d28d9;font-size:13px;font-weight:800;white-space:nowrap}
+.pbtn:hover{background:#f5f0ff}.pbtn.on{background:#7c3aed;color:#fff}
+.pri-note{background:#f5f0ff;border:2px solid #c4b5fd;color:#4c1d95;border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 12px}
+@media(max-width:640px){.chart .r{grid-template-columns:90px 1fr 26px 92px;gap:8px}.pbtn{font-size:12px;padding:6px 6px}}
+@media print{.pbtn,.pri-note{display:none}}
 </style>
 </head>
 <body>
@@ -273,10 +280,6 @@ tr.st1 td{background:#eff6ff}#report{display:none}
       <div class="ch"><div><h2>補充說明</h2><p>整體狀況、負責人特別提到的事，或想提醒顧問的地方（選填）。</p></div></div>
       <textarea class="in" id="extraNote" rows="5" placeholder="例如：公司近期預計擴編、曾發生過的爭議、希望優先處理的項目…"></textarea>
     </div>
-    <div class="card">
-      <div class="ch"><div><h2>希望優先輔導的類別</h2><p>請勾選貴公司<b>最想優先輔導</b>的類別（可複選）。<br>如未勾選，將依顧問建議的順序為主。</p></div></div>
-      <div class="grid3" id="rank"></div>
-    </div>
     <div class="card" id="missCard">
       <div class="ch"><div><h2>尚未填寫的部分</h2><p>請在送出前檢查，點選題號可直接跳到該題。</p></div><span class="badge b-x" id="missBadge">—</span></div>
       <div id="missBody"></div>
@@ -292,7 +295,8 @@ tr.st1 td{background:#eff6ff}#report{display:none}
   <div class="kpis" id="kpis"></div>
   <div class="card">
     <div class="ch"><div><h2>八大類別現況分佈</h2><p>每條代表該類別所有題目的作答狀況</p></div>
-      <div class="lg"><span><i style="background:var(--safe)"></i>有，有在用</span><span><i style="background:var(--warn)"></i>沒落實</span><span><i style="background:var(--risk)"></i>沒有</span><span><i style="background:var(--s500)"></i>不確定</span></div></div>
+      <div class="lg"><span><i style="background:var(--safe)"></i>有，有在用</span><span><i style="background:var(--warn)"></i>沒落實</span><span><i style="background:var(--risk)"></i>沒有</span><span><i style="background:var(--s500)"></i>不確定</span><span><i style="background:#7c3aed"></i>希望優先輔導</span></div></div>
+    <div class="pri-note"><b>請勾選您最希望優先輔導的類別</b>（可複選）：在下方每一列右側的<b>紫色按鈕</b>點選即可；再點一次取消。如未勾選，將依顧問建議的順序為主。</div>
     <div class="chart" id="chart"></div>
   </div>
   <div class="card"><div class="ch"><div><h2>重點摘要</h2></div></div><div id="rPlan"></div></div>
@@ -393,7 +397,7 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.datase
 const TXT={f_name:"name",f_who:"who",f_date:"date",f_contact:"contact",f_regular:"regular",f_part:"part",f_t1:"t1",f_t2:"t2",f_industryOther:"industryOther"};
 Object.keys(TXT).forEach(id=>$(id).oninput=e=>{rec().meta[TXT[id]]=e.target.value;save();if(id==="f_name"){header();fillSchools()}else renderMissing()});
 $("f_industry").onchange=e=>{rec().meta.industry=e.target.value;$("f_industryOther").classList.toggle("hide",e.target.value!=="其他");save();renderMissing()};
-$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){renderRank();renderMissing();
+$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){renderMissing();
   const m=rec().meta;Object.keys(TXT).forEach(id=>$(id).value=m[TXT[id]]||"");
   if(!m.date){m.date=today();$("f_date").value=m.date}
   $("f_industry").value=m.industry||"";$("f_industryOther").classList.toggle("hide",m.industry!=="其他");
@@ -411,8 +415,6 @@ $("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function rend
 }
 function rankArr(){const p=rec().post;if(!Array.isArray(p.rank))p.rank=[];return p.rank}
 function rankText(r){const a=CATS.filter(c=>(r.post.rank||[]).includes(c.id)).map(c=>c.short);return a.length?a.join("、"):"未勾選（將依顧問建議的順序為主）"}
-function renderRank(){const a=rankArr();$("rank").innerHTML=CATS.map(c=>{const on=a.includes(c.id);return "<button type=button class=\"chk"+(on?" on":"")+"\" data-c=\""+c.id+"\"><i>"+(on?"✓":"")+"</i>"+c.short+"</button>"}).join("");
-  $("rank").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=rankArr(),id=b.dataset.c,k=r.indexOf(id);if(k>=0)r.splice(k,1);else r.push(id);save();renderRank()})}
 function jumpQ(code){fCat="ALL";fUn=false;fGap=false;$("search").value="";$("fUn").classList.remove("on");$("fGap").classList.remove("on");renderPills();renderQs();const e=$("q_"+code);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});e.style.outline="3px solid #93c5fd";setTimeout(()=>e.style.outline="",1800)}}
 function renderMissing(){
   const r=rec(),m=r.meta,bs=[];
@@ -458,8 +460,9 @@ function renderResult(){
   let ch="",worst="",wv=-1;
   CATS.forEach(cat=>{const qs=QS.filter(q=>q.cat===cat.id),k={u:0,w:0,n:0,x:0};qs.forEach(q=>{const a=r.ans[q.code];if(a)k[a]++});const gp=k.w+k.n+k.x;if(gp>wv){wv=gp;worst=cat.name}
     const seg=(v,col)=>v?"<i style='width:"+(v/qs.length*100)+"%;background:"+col+"'></i>":"";
-    ch+="<div class=r><span>"+cat.short+"</span><div class=b>"+seg(k.u,ST.u.c)+seg(k.w,ST.w.c)+seg(k.n,ST.n.c)+seg(k.x,ST.x.c)+"</div><em style='color:"+(gp?"var(--risk)":"var(--s400)")+"'>"+gp+"</em></div>"});
-  $("chart").innerHTML=ch+"<p class=mini style='margin:8px 0 0'>右側數字＝該類別需補強題數（沒落實＋沒有＋不確定）；灰色空白＝尚未回答。</p>";
+    const pri=(r.post.rank||[]).includes(cat.id);ch+="<div class='r"+(pri?" pri":"")+"'><span>"+cat.short+"</span><div class=b>"+seg(k.u,ST.u.c)+seg(k.w,ST.w.c)+seg(k.n,ST.n.c)+seg(k.x,ST.x.c)+"</div><em style='color:"+(gp?"var(--risk)":"var(--s400)")+"'>"+gp+"</em><button type=button class='pbtn"+(pri?" on":"")+"' data-c='"+cat.id+"'>"+(pri?"✓ 優先輔導":"勾選優先")+"</button></div>"});
+  $("chart").innerHTML=ch+"<p class=mini style='margin:8px 0 0'>數字＝該類別需補強題數（沒落實＋沒有＋不確定）；灰色空白＝尚未回答。</p>";
+  $("chart").querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{const a=rankArr(),id=b.dataset.c,k=a.indexOf(id);if(k>=0)a.splice(k,1);else a.push(id);save();renderResult()});
   let ph="<p>缺口最多的類別：<b>"+esc(worst)+"</b>"+(wv?"（"+wv+" 項）":"（目前沒有缺口）")+"。</p><p><b>希望優先輔導的類別：</b>"+esc(rankText(r))+"</p>"+(r.post.extra?"<p><b>補充說明：</b><br>"+esc(r.post.extra).replace(/\n/g,"<br>")+"</p>":"");
   if(!c.ans)ph="<p class=mini>還沒有回答。請先到「2 八大類盤點問卷」作答。</p>";
   $("rPlan").innerHTML=ph;  const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));$("gapCnt").textContent="共 "+gaps.length+" 項";
