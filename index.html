@@ -257,7 +257,7 @@ tr.st1 td{background:#eff6ff}#report{display:none}
         <div><label class="l">兼職人數</label><input class="in" type="number" id="f_part"></div>
         <div><label class="l">上班時間（早上～晚上，幾點）</label><div style="display:flex;gap:8px;align-items:center"><input class="in" type="number" id="f_t1" placeholder="8"> ～ <input class="in" type="number" id="f_t2" placeholder="18"></div></div>
       </div>
-      <p class="sub" style="margin-top:14px">排班方式</p><div class="grid3" id="shift"></div></div>
+      <p class="sub" style="margin-top:14px">排班方式</p><div class="grid3" id="shift"></div><div id="shiftSub" style="display:none"></div></div>
     <div class="sec"><h3 class="q" style="margin-top:0">A4 人事與薪資日常負責人（可複選）</h3><p class="sub">「公司的人事、薪資、勞健保，平常是誰在負責？」</p>
       <div class="grid3" id="hr"></div></div>
     <div class="nextrow"><span></span><button class="btn" onclick="show('p2')">前往二、八大類盤點問卷 →</button></div>
@@ -368,7 +368,7 @@ const QS=[
 const QN={};QS.forEach(q=>QN[q.code]=q);const CM={};CATS.forEach(c=>CM[c.id]=c);
 const ST={u:{l:"有，有在用",b:"b-u",c:"#059669"},w:{l:"有，沒落實",b:"b-w",c:"#d97706"},n:{l:"沒有",b:"b-n",c:"#e11d48"},x:{l:"不確定",b:"b-x",c:"#64748b"}};
 const HC=[["9人以下","9 人以下","微型團隊，適用基礎勞基法規定"],["10-29人","10–29 人","達 10 人申訴管道揭示門檻"],["30人以上","30 人以上","達 30 人工作規則核備與防治規範門檻"]];
-const SHIFT=["固定班","輪班","彈性工時","變形工時"];
+const SHIFT=["固定班","輪班","彈性工時","變形工時"];const SHIFTSUB=["雙週變形工時","四週變形工時","八週變形工時"];
 const HROWN=["負責人自己","行政人員兼辦","專職人資","委外會計師或記帳士"];
 /* ---- 資料 ---- */
 const KEY="ent_prevent_v1";
@@ -405,7 +405,8 @@ $("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function rend
   $("hc").innerHTML=HC.map(h=>"<button type=button class='opt"+(m.headcount===h[0]?" on":"")+"' data-v='"+h[0]+"'><b>"+h[1]+"<span class=dot></span></b><small>"+h[2]+"</small></button>").join("");
   $("hc").querySelectorAll("button").forEach(b=>b.onclick=()=>{rec().meta.headcount=b.dataset.v;save();renderBasic()});
   $("shift").innerHTML=SHIFT.map(h=>"<button type=button class='opt"+(m.shift===h?" on":"")+"' data-v='"+h+"'><b>"+h+"<span class=dot></span></b></button>").join("");
-  $("shift").querySelectorAll("button").forEach(b=>b.onclick=()=>{rec().meta.shift=m.shift===b.dataset.v?"":b.dataset.v;save();renderBasic()});
+  $("shift").querySelectorAll("button").forEach(b=>b.onclick=()=>{rec().meta.shift=m.shift===b.dataset.v?"":b.dataset.v;if(rec().meta.shift!=="變形工時")rec().meta.shiftSub="";save();renderBasic()});
+  const sw=$("shiftSub");if(sw){sw.style.display=m.shift==="變形工時"?"block":"none";sw.innerHTML="<p class=sub style='margin-top:10px'>請選擇變形工時週期</p><select id=shiftSel style='padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;min-width:220px'><option value=''>請選擇…</option>"+SHIFTSUB.map(v=>"<option"+(m.shiftSub===v?" selected":"")+">"+v+"</option>").join("")+"</select>";$("shiftSel").onchange=e=>{rec().meta.shiftSub=e.target.value;save()}}
   $("hr").innerHTML=HROWN.map(h=>{const on=m.hrOwners.includes(h);return "<button type=button class='chk"+(on?" on":"")+"' data-v='"+h+"'><i>"+(on?"✓":"")+"</i>"+h+"</button>"}).join("");
   $("hr").querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=rec().meta.hrOwners,v=b.dataset.v;rec().meta.hrOwners=a.includes(v)?a.filter(x=>x!==v):a.concat(v);save();renderBasic()});
   const c=$("callout"),t=$("calloutT");
@@ -474,7 +475,7 @@ function renderReport(){
   const hc=(HC.find(h=>h[0]===m.headcount)||[])[1]||"—",ind=m.industry==="其他"?(m.industryOther||"其他"):(m.industry||"—");
   const kv=(a,b)=>"<th>"+a+"</th><td>"+(b?esc(b):"—")+"</td>",row=(a,b,c,d)=>"<tr>"+kv(a,b)+kv(c,d)+"</tr>";
   let h="<h1>企業勞資糾紛預防盤點結果</h1><p class=sub>產出日期："+today()+"　｜　資料僅供盤點與顧問諮詢準備使用</p>";
-  h+="<h2>企業基本資料</h2><table class=kv>"+row("企業名稱",m.name,"產業別",ind)+row("填寫人／職稱",m.who,"填寫日期",m.date)+row("聯絡方式",m.contact,"員工人數規模",hc)+row("人力",(m.regular?"正職 "+m.regular+" 人":"")+(m.part?"　兼職 "+m.part+" 人":""),"上班時間",(m.t1||m.t2)?(m.t1||"")+" 點～"+(m.t2||"")+" 點":"")+row("排班方式",m.shift,"人事薪資負責人",(m.hrOwners||[]).join("、"))+"</table>";
+  h+="<h2>企業基本資料</h2><table class=kv>"+row("企業名稱",m.name,"產業別",ind)+row("填寫人／職稱",m.who,"填寫日期",m.date)+row("聯絡方式",m.contact,"員工人數規模",hc)+row("人力",(m.regular?"正職 "+m.regular+" 人":"")+(m.part?"　兼職 "+m.part+" 人":""),"上班時間",(m.t1||m.t2)?(m.t1||"")+" 點～"+(m.t2||"")+" 點":"")+row("排班方式",m.shift+(m.shift==="變形工時"&&m.shiftSub?"（"+m.shiftSub+"）":""),"人事薪資負責人",(m.hrOwners||[]).join("、"))+"</table>";
   h+="<h2>盤點摘要</h2><table><tr><th>已完成</th><th>有，有在用</th><th>有，沒落實</th><th>沒有</th><th>不確定</th><th>未回答</th></tr><tr><td>"+c.ans+" / "+QS.length+"</td><td>"+c.u+"</td><td>"+c.w+"</td><td>"+c.n+"</td><td>"+c.x+"</td><td>"+c.none+"</td></tr></table>";
   h+="<table><tr><th>類別</th><th>有在用</th><th>沒落實</th><th>沒有</th><th>不確定</th><th>未回答</th><th>需補強</th></tr>";
   CATS.forEach(cat=>{const k={u:0,w:0,n:0,x:0,z:0};QS.filter(q=>q.cat===cat.id).forEach(q=>{const a=r.ans[q.code];if(a)k[a]++;else k.z++});h+="<tr><td>"+cat.name+"</td><td>"+k.u+"</td><td>"+k.w+"</td><td>"+k.n+"</td><td>"+k.x+"</td><td>"+k.z+"</td><td><b>"+(k.w+k.n+k.x)+"</b></td></tr>"});
