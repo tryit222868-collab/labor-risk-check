@@ -196,7 +196,10 @@ tr.st1 td{background:#eff6ff}#report{display:none}
  #report .b{display:inline-block;padding:0 8px;border-radius:9px;border:1px solid;font-weight:700;font-size:11px;white-space:nowrap}
  #report .b-u{background:#ecfdf5;color:#047857;border-color:#a7f3d0}#report .b-w{background:#fffbeb;color:#b45309;border-color:#fde68a}#report .b-n{background:#fff1f2;color:#be123c;border-color:#fecdd3}#report .b-x{background:#f1f5f9;color:#475569;border-color:#cbd5e1}#report .b-0{color:#888;border-color:#ddd}
  html,body{background:#fff!important}
-}</style>
+}.rk{padding:12px 14px;border-radius:12px;border:1px solid var(--s300);background:#fff;color:var(--s700);font-size:15px;font-weight:600;text-align:left;display:flex;gap:10px;align-items:center}
+.rk:hover{background:#eff6ff;border-color:#93c5fd}.rk.on{background:#eff6ff;border-color:var(--acc);color:#1e3a8a}
+.rk i{width:26px;height:26px;border-radius:50%;border:2px solid var(--s300);background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;flex:none;color:#fff}.rk.on i{background:var(--acc);border-color:var(--acc)}
+</style>
 </head>
 <body>
 <div id="toast"></div><div id="report"></div>
@@ -269,6 +272,11 @@ tr.st1 td{background:#eff6ff}#report{display:none}
     <div class="card">
       <div class="ch"><div><h2>補充說明</h2><p>整體狀況、負責人特別提到的事，或想提醒顧問的地方（選填）。</p></div></div>
       <textarea class="in" id="extraNote" rows="5" placeholder="例如：公司近期預計擴編、曾發生過的爭議、希望優先處理的項目…"></textarea>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>優先處理順序</h2><p>請依貴公司的需求，<b>依序點選</b>最希望優先處理的類別：第一個點的是第 1 順位，再點一次可取消。可只排前幾項，也可全部排序。<br><b>如未排序，將依顧問建議的順序為主。</b></p></div></div>
+      <div class="grid3" id="rank"></div>
+      <p class="mini" id="rankTxt" style="margin:12px 0 0"></p>
     </div>
   </div>
   <div class="nextrow"><button class="btn o" onclick="show('p1')">← 返回基本資料</button><button class="btn" onclick="show('p3')">前往三、結果與建議 →</button></div>
@@ -382,7 +390,7 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.datase
 const TXT={f_name:"name",f_who:"who",f_date:"date",f_contact:"contact",f_regular:"regular",f_part:"part",f_t1:"t1",f_t2:"t2",f_industryOther:"industryOther"};
 Object.keys(TXT).forEach(id=>$(id).oninput=e=>{rec().meta[TXT[id]]=e.target.value;save();if(id==="f_name"){header();fillSchools()}});
 $("f_industry").onchange=e=>{rec().meta.industry=e.target.value;$("f_industryOther").classList.toggle("hide",e.target.value!=="其他");save()};
-$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){
+$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){renderRank();
   const m=rec().meta;Object.keys(TXT).forEach(id=>$(id).value=m[TXT[id]]||"");
   if(!m.date){m.date=today();$("f_date").value=m.date}
   $("f_industry").value=m.industry||"";$("f_industryOther").classList.toggle("hide",m.industry!=="其他");
@@ -398,6 +406,11 @@ $("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function rend
   else if(m.headcount==="30人以上"){c.classList.remove("hide");t.innerHTML="<b>法定門檻提醒（30 人以上）：</b>須訂定並報請主管機關核備工作規則（B7），並訂定職場霸凌防治、申訴及懲處規範（H2）與性騷擾防治措施、申訴及懲戒規範（H4），且公開揭示（H1、H3）。"}
   else c.classList.add("hide");
 }
+function rankArr(){const p=rec().post;if(!Array.isArray(p.rank))p.rank=[];return p.rank}
+function rankText(r){const a=(r.post.rank||[]).map((id,i)=>(i+1)+"."+CM[id].short);return a.length?a.join("　"):"未排序（將依顧問建議的順序為主）"}
+function renderRank(){const a=rankArr();$("rank").innerHTML=CATS.map(c=>{const n=a.indexOf(c.id)+1;return "<button type=button class=\"rk"+(n?" on":"")+"\" data-c=\""+c.id+"\"><i>"+(n||"")+"</i>"+c.short+"</button>"}).join("");
+  $("rank").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=rankArr(),id=b.dataset.c,k=r.indexOf(id);if(k>=0)r.splice(k,1);else r.push(id);save();renderRank()});
+  $("rankTxt").textContent=a.length?"目前排序："+rankText(rec()):"尚未排序：將依顧問建議的順序為主。"}
 /* ---- 問卷 ---- */
 let fCat="ALL",fUn=false,fGap=false;
 function renderPills(){const r=rec();let h="<button class='all"+(fCat==="ALL"?" on":"")+"' data-c=ALL>全部<span>"+counts().ans+"/"+QS.length+"</span></button>";
@@ -433,7 +446,7 @@ function renderResult(){
     const seg=(v,col)=>v?"<i style='width:"+(v/qs.length*100)+"%;background:"+col+"'></i>":"";
     ch+="<div class=r><span>"+cat.short+"</span><div class=b>"+seg(k.u,ST.u.c)+seg(k.w,ST.w.c)+seg(k.n,ST.n.c)+seg(k.x,ST.x.c)+"</div><em style='color:"+(gp?"var(--risk)":"var(--s400)")+"'>"+gp+"</em></div>"});
   $("chart").innerHTML=ch+"<p class=mini style='margin:8px 0 0'>右側數字＝該類別需補強題數（沒落實＋沒有＋不確定）；灰色空白＝尚未回答。</p>";
-  let ph="<p>缺口最多的類別：<b>"+esc(worst)+"</b>"+(wv?"（"+wv+" 項）":"（目前沒有缺口）")+"。</p>"+(r.post.extra?"<p><b>補充說明：</b><br>"+esc(r.post.extra).replace(/\n/g,"<br>")+"</p>":"");
+  let ph="<p>缺口最多的類別：<b>"+esc(worst)+"</b>"+(wv?"（"+wv+" 項）":"（目前沒有缺口）")+"。</p><p><b>優先處理順序：</b>"+esc(rankText(r))+"</p>"+(r.post.extra?"<p><b>補充說明：</b><br>"+esc(r.post.extra).replace(/\n/g,"<br>")+"</p>":"");
   if(!c.ans)ph="<p class=mini>還沒有回答。請先到「2 八大類盤點問卷」作答。</p>";
   $("rPlan").innerHTML=ph;  const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));$("gapCnt").textContent="共 "+gaps.length+" 項";
   $("gapBody").innerHTML=gaps.length?gaps.map(q=>{const a=r.ans[q.code];return "<tr><td><span class=code>"+q.code+"</span></td><td>"+CM[q.cat].short+"</td><td>"+esc(q.text)+"</td><td><span class='badge "+ST[a].b+"'>"+ST[a].l+"</span></td><td class=mini>"+(r.notes[q.code]?esc(r.notes[q.code]):"—")+"</td></tr>"}).join(""):"<tr><td colspan=5 class=empty>目前沒有標記為缺口的項目。</td></tr>";
@@ -449,6 +462,7 @@ function renderReport(){
   h+="<table><tr><th>類別</th><th>有在用</th><th>沒落實</th><th>沒有</th><th>不確定</th><th>未回答</th><th>需補強</th></tr>";
   CATS.forEach(cat=>{const k={u:0,w:0,n:0,x:0,z:0};QS.filter(q=>q.cat===cat.id).forEach(q=>{const a=r.ans[q.code];if(a)k[a]++;else k.z++});h+="<tr><td>"+cat.name+"</td><td>"+k.u+"</td><td>"+k.w+"</td><td>"+k.n+"</td><td>"+k.x+"</td><td>"+k.z+"</td><td><b>"+(k.w+k.n+k.x)+"</b></td></tr>"});
   h+="</table>";
+  h+="<h2>優先處理順序</h2><p style='margin:0'>"+esc(rankText(r))+"</p>";
   if(r.post.extra)h+="<h2>補充說明</h2><p style='white-space:pre-wrap;margin:0'>"+esc(r.post.extra)+"</p>";
   const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));
   h+="<h2>待留意項目（共 "+gaps.length+" 項）</h2>";
