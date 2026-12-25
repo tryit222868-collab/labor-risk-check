@@ -274,9 +274,12 @@ tr.st1 td{background:#eff6ff}#report{display:none}
       <textarea class="in" id="extraNote" rows="5" placeholder="例如：公司近期預計擴編、曾發生過的爭議、希望優先處理的項目…"></textarea>
     </div>
     <div class="card">
-      <div class="ch"><div><h2>優先處理順序</h2><p>請依貴公司的需求，<b>依序點選</b>最希望優先處理的類別：第一個點的是第 1 順位，再點一次可取消。可只排前幾項，也可全部排序。<br><b>如未排序，將依顧問建議的順序為主。</b></p></div></div>
+      <div class="ch"><div><h2>希望優先輔導的類別</h2><p>請勾選貴公司<b>最想優先輔導</b>的類別（可複選）。<br>如未勾選，將依顧問建議的順序為主。</p></div></div>
       <div class="grid3" id="rank"></div>
-      <p class="mini" id="rankTxt" style="margin:12px 0 0"></p>
+    </div>
+    <div class="card" id="missCard">
+      <div class="ch"><div><h2>尚未填寫的部分</h2><p>請在送出前檢查，點選題號可直接跳到該題。</p></div><span class="badge b-x" id="missBadge">—</span></div>
+      <div id="missBody"></div>
     </div>
   </div>
   <div class="nextrow"><button class="btn o" onclick="show('p1')">← 返回基本資料</button><button class="btn" onclick="show('p3')">前往三、結果與建議 →</button></div>
@@ -381,16 +384,16 @@ function ask(title,msg,ok){$("m_t").textContent=title;$("m_p").textContent=msg;$
 const today=()=>new Date().toISOString().slice(0,10);
 /* ---- 統計 ---- */
 function counts(){const r=rec(),c={u:0,w:0,n:0,x:0,none:0};QS.forEach(q=>{const a=r.ans[q.code];if(a)c[a]++;else c.none++});c.ans=QS.length-c.none;return c}
-function header(){const c=counts(),r=rec();$("hAns").textContent=c.ans;$("hTot").textContent=QS.length;$("hBar").style.width=(c.ans/QS.length*100)+"%";$("hPct").textContent=Math.round(c.ans/QS.length*100)+"%";$("hU").textContent=c.u;$("hW").textContent=c.w;$("hN").textContent=c.n;$("hX").textContent=c.x;$("hdName").textContent=r.meta.name||"尚未填寫企業名稱"}
+function header(){renderMissing();const c=counts(),r=rec();$("hAns").textContent=c.ans;$("hTot").textContent=QS.length;$("hBar").style.width=(c.ans/QS.length*100)+"%";$("hPct").textContent=Math.round(c.ans/QS.length*100)+"%";$("hU").textContent=c.u;$("hW").textContent=c.w;$("hN").textContent=c.n;$("hX").textContent=c.x;$("hdName").textContent=r.meta.name||"尚未填寫企業名稱"}
 
 /* ---- 分頁 ---- */
 function show(t){document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0);if(t==="p3")renderResult();}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 /* ---- 基本資料 ---- */
 const TXT={f_name:"name",f_who:"who",f_date:"date",f_contact:"contact",f_regular:"regular",f_part:"part",f_t1:"t1",f_t2:"t2",f_industryOther:"industryOther"};
-Object.keys(TXT).forEach(id=>$(id).oninput=e=>{rec().meta[TXT[id]]=e.target.value;save();if(id==="f_name"){header();fillSchools()}});
-$("f_industry").onchange=e=>{rec().meta.industry=e.target.value;$("f_industryOther").classList.toggle("hide",e.target.value!=="其他");save()};
-$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){renderRank();
+Object.keys(TXT).forEach(id=>$(id).oninput=e=>{rec().meta[TXT[id]]=e.target.value;save();if(id==="f_name"){header();fillSchools()}else renderMissing()});
+$("f_industry").onchange=e=>{rec().meta.industry=e.target.value;$("f_industryOther").classList.toggle("hide",e.target.value!=="其他");save();renderMissing()};
+$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){renderRank();renderMissing();
   const m=rec().meta;Object.keys(TXT).forEach(id=>$(id).value=m[TXT[id]]||"");
   if(!m.date){m.date=today();$("f_date").value=m.date}
   $("f_industry").value=m.industry||"";$("f_industryOther").classList.toggle("hide",m.industry!=="其他");
@@ -407,10 +410,21 @@ $("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function rend
   else c.classList.add("hide");
 }
 function rankArr(){const p=rec().post;if(!Array.isArray(p.rank))p.rank=[];return p.rank}
-function rankText(r){const a=(r.post.rank||[]).map((id,i)=>(i+1)+"."+CM[id].short);return a.length?a.join("　"):"未排序（將依顧問建議的順序為主）"}
-function renderRank(){const a=rankArr();$("rank").innerHTML=CATS.map(c=>{const n=a.indexOf(c.id)+1;return "<button type=button class=\"rk"+(n?" on":"")+"\" data-c=\""+c.id+"\"><i>"+(n||"")+"</i>"+c.short+"</button>"}).join("");
-  $("rank").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=rankArr(),id=b.dataset.c,k=r.indexOf(id);if(k>=0)r.splice(k,1);else r.push(id);save();renderRank()});
-  $("rankTxt").textContent=a.length?"目前排序："+rankText(rec()):"尚未排序：將依顧問建議的順序為主。"}
+function rankText(r){const a=CATS.filter(c=>(r.post.rank||[]).includes(c.id)).map(c=>c.short);return a.length?a.join("、"):"未勾選（將依顧問建議的順序為主）"}
+function renderRank(){const a=rankArr();$("rank").innerHTML=CATS.map(c=>{const on=a.includes(c.id);return "<button type=button class=\"chk"+(on?" on":"")+"\" data-c=\""+c.id+"\"><i>"+(on?"✓":"")+"</i>"+c.short+"</button>"}).join("");
+  $("rank").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=rankArr(),id=b.dataset.c,k=r.indexOf(id);if(k>=0)r.splice(k,1);else r.push(id);save();renderRank()})}
+function jumpQ(code){fCat="ALL";fUn=false;fGap=false;$("search").value="";$("fUn").classList.remove("on");$("fGap").classList.remove("on");renderPills();renderQs();const e=$("q_"+code);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});e.style.outline="3px solid #93c5fd";setTimeout(()=>e.style.outline="",1800)}}
+function renderMissing(){
+  const r=rec(),m=r.meta,bs=[];
+  if(!m.name)bs.push("企業名稱");if(!m.industry||(m.industry==="其他"&&!m.industryOther))bs.push("產業別");if(!m.who)bs.push("填寫人姓名與職稱");if(!m.contact)bs.push("聯絡方式");if(!m.headcount)bs.push("員工人數規模");if(!(m.hrOwners||[]).length)bs.push("人事與薪資日常負責人");
+  const un=QS.filter(q=>!r.ans[q.code]);
+  let h="";
+  h+=bs.length?"<p style='margin:0 0 6px'><b>基本資料尚缺（"+bs.length+" 項）：</b>"+bs.map(x=>"<span class='badge b-w'>"+x+"</span>").join("")+" <a class=mini style='color:var(--acc);cursor:pointer' onclick=\"show('p1')\">前往填寫</a></p>":"<p style='margin:0 0 6px'>✅ 基本資料已填寫完整</p>";
+  if(!un.length)h+="<p style='margin:10px 0 0'>✅ 48 題都已填寫，沒有遺漏。</p>";
+  else{h+="<p style='margin:12px 0 6px'><b>問卷尚有 "+un.length+" 題未填寫：</b></p>";
+    CATS.forEach(c=>{const u=un.filter(q=>q.cat===c.id);if(u.length)h+="<div style='margin:6px 0'><span class=mini style='display:inline-block;min-width:110px;font-weight:700;color:var(--s600)'>"+c.name+"（"+u.length+"）</span>"+u.map(q=>"<button type=button class='code' style='border:0;cursor:pointer;margin:2px 3px' title=\""+esc(q.text)+"\" onclick=\"jumpQ('"+q.code+"')\">"+q.code+"</button>").join("")+"</div>"})}
+  $("missBody").innerHTML=h;const n=bs.length+un.length;$("missBadge").textContent=n?"尚缺 "+n+" 項":"全部完成";$("missBadge").className="badge "+(n?"b-w":"b-u");
+}
 /* ---- 問卷 ---- */
 let fCat="ALL",fUn=false,fGap=false;
 function renderPills(){const r=rec();let h="<button class='all"+(fCat==="ALL"?" on":"")+"' data-c=ALL>全部<span>"+counts().ans+"/"+QS.length+"</span></button>";
@@ -425,7 +439,7 @@ function renderQs(){
     if(!qs.length)return;n+=qs.length;
     html+="<div class='card flush'><div class='sh'><h3>"+c.name+"</h3><span>顯示 "+qs.length+" 題</span></div>"+(c.pre?"<div class=pre>"+c.pre+"</div>":"");
     qs.forEach(q=>{const a=r.ans[q.code]||"",note=r.notes[q.code]||"";
-      html+="<div class=qi><div class=qr><div class=qt><span class=code>"+q.code+"</span><span>"+esc(q.text)+"</span></div><div class=sb>"+
+      html+="<div class=qi id='q_"+q.code+"'><div class=qr><div class=qt><span class=code>"+q.code+"</span><span>"+esc(q.text)+"</span></div><div class=sb>"+
       ["u","w","n","x"].map(k=>"<button type=button class='"+k+(a===k?" on":"")+"' data-q='"+q.code+"' data-a='"+k+"'>"+ST[k].l+"</button>").join("")+"</div></div>"+
       "<div class=nl><a data-nt='"+q.code+"'>"+(note?"備註（已填寫，點擊展開／收合）":"＋ 補充說明／備註")+"</a><div id='nw_"+q.code+"' class='"+(note?"":"hide")+"'><input data-ni='"+q.code+"' value='"+esc(note)+"' placeholder='選填：目前作法、疑問或想提醒顧問的地方…'></div></div></div>"});
     html+="</div>"});
@@ -446,7 +460,7 @@ function renderResult(){
     const seg=(v,col)=>v?"<i style='width:"+(v/qs.length*100)+"%;background:"+col+"'></i>":"";
     ch+="<div class=r><span>"+cat.short+"</span><div class=b>"+seg(k.u,ST.u.c)+seg(k.w,ST.w.c)+seg(k.n,ST.n.c)+seg(k.x,ST.x.c)+"</div><em style='color:"+(gp?"var(--risk)":"var(--s400)")+"'>"+gp+"</em></div>"});
   $("chart").innerHTML=ch+"<p class=mini style='margin:8px 0 0'>右側數字＝該類別需補強題數（沒落實＋沒有＋不確定）；灰色空白＝尚未回答。</p>";
-  let ph="<p>缺口最多的類別：<b>"+esc(worst)+"</b>"+(wv?"（"+wv+" 項）":"（目前沒有缺口）")+"。</p><p><b>優先處理順序：</b>"+esc(rankText(r))+"</p>"+(r.post.extra?"<p><b>補充說明：</b><br>"+esc(r.post.extra).replace(/\n/g,"<br>")+"</p>":"");
+  let ph="<p>缺口最多的類別：<b>"+esc(worst)+"</b>"+(wv?"（"+wv+" 項）":"（目前沒有缺口）")+"。</p><p><b>希望優先輔導的類別：</b>"+esc(rankText(r))+"</p>"+(r.post.extra?"<p><b>補充說明：</b><br>"+esc(r.post.extra).replace(/\n/g,"<br>")+"</p>":"");
   if(!c.ans)ph="<p class=mini>還沒有回答。請先到「2 八大類盤點問卷」作答。</p>";
   $("rPlan").innerHTML=ph;  const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));$("gapCnt").textContent="共 "+gaps.length+" 項";
   $("gapBody").innerHTML=gaps.length?gaps.map(q=>{const a=r.ans[q.code];return "<tr><td><span class=code>"+q.code+"</span></td><td>"+CM[q.cat].short+"</td><td>"+esc(q.text)+"</td><td><span class='badge "+ST[a].b+"'>"+ST[a].l+"</span></td><td class=mini>"+(r.notes[q.code]?esc(r.notes[q.code]):"—")+"</td></tr>"}).join(""):"<tr><td colspan=5 class=empty>目前沒有標記為缺口的項目。</td></tr>";
@@ -462,7 +476,7 @@ function renderReport(){
   h+="<table><tr><th>類別</th><th>有在用</th><th>沒落實</th><th>沒有</th><th>不確定</th><th>未回答</th><th>需補強</th></tr>";
   CATS.forEach(cat=>{const k={u:0,w:0,n:0,x:0,z:0};QS.filter(q=>q.cat===cat.id).forEach(q=>{const a=r.ans[q.code];if(a)k[a]++;else k.z++});h+="<tr><td>"+cat.name+"</td><td>"+k.u+"</td><td>"+k.w+"</td><td>"+k.n+"</td><td>"+k.x+"</td><td>"+k.z+"</td><td><b>"+(k.w+k.n+k.x)+"</b></td></tr>"});
   h+="</table>";
-  h+="<h2>優先處理順序</h2><p style='margin:0'>"+esc(rankText(r))+"</p>";
+  h+="<h2>希望優先輔導的類別</h2><p style='margin:0'>"+esc(rankText(r))+"</p>";
   if(r.post.extra)h+="<h2>補充說明</h2><p style='white-space:pre-wrap;margin:0'>"+esc(r.post.extra)+"</p>";
   const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));
   h+="<h2>待留意項目（共 "+gaps.length+" 項）</h2>";
