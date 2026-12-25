@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企業勞資糾紛預防盤點</title>
+<style>
+:root{--navy:#1e293b;--acc:#2563eb;--acch:#1d4ed8;--safe:#059669;--warn:#d97706;--risk:#e11d48;--s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;--s500:#64748b;--s600:#475569;--s700:#334155;--s900:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--s100);color:var(--s900);font-family:"Inter","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--s200)}::-webkit-scrollbar-thumb{background:var(--s400);border-radius:4px}
+/* 頂欄 */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--s700);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hw{max-width:1280px;margin:0 auto;padding:12px 20px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:12px;align-items:center}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--acc);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+.logo h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.03em;line-height:1.2}
+.logo p{margin:2px 0 0;font-size:12px;color:var(--s300)}
+.logo p b{color:#6ee7b7;font-weight:500}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hbtns select{padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:14px;max-width:210px}
+.hbtns select option{color:#000}
+.hb{padding:8px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:600}
+.hb:hover{background:rgba(255,255,255,.2)}.hb.p{background:var(--acc);border-color:transparent}.hb.p:hover{background:var(--acch)}.hb.d{background:rgba(225,29,72,.85);border-color:transparent}
+.hprog{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(51,65,85,.9)}
+.pbar{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+.pbar .t{height:8px;background:var(--s700);border-radius:8px;overflow:hidden;flex:1;max-width:380px}
+.pbar .t i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .3s}
+.pbar span{font-size:13px;font-weight:600;color:var(--s300);white-space:nowrap}.pbar b{color:#fff}
+.cnt{display:flex;flex-wrap:wrap;gap:6px}
+.cnt span{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}
+.c-u{background:rgba(16,185,129,.15);color:#6ee7b7;border-color:rgba(52,211,153,.3)}.c-w{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(251,191,36,.3)}.c-n{background:rgba(244,63,94,.15);color:#fda4af;border-color:rgba(251,113,133,.3)}.c-x{background:rgba(100,116,139,.25);color:#e2e8f0;border-color:rgba(148,163,184,.3)}
+/* 版面 */
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;background:#fff;padding:8px;border-radius:16px;border:1px solid var(--s200);box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:22px}
+nav.tabs button{flex:1;min-width:150px;padding:12px 14px;border:0;border-radius:12px;background:transparent;color:var(--s600);font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
+nav.tabs button:hover{background:var(--s100)}
+nav.tabs button.on{background:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+nav.tabs button em{width:24px;height:24px;border-radius:50%;background:var(--s200);color:var(--s700);font-size:12px;font-style:normal;display:flex;align-items:center;justify-content:center}
+nav.tabs button.on em{background:rgba(255,255,255,.2);color:#fff}
+.tab{display:none;animation:fi .2s ease-out}.tab.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--s200);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:24px;margin-bottom:20px}
+.card.flush{padding:0;overflow:hidden}
+.ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--s200);padding-bottom:14px;margin-bottom:18px}
+.ch h2,.card h2{margin:0;font-size:20px;font-weight:700}
+.ch p{margin:2px 0 0;font-size:13px;color:var(--s500)}
+.pill{font-size:12px;color:var(--s500);background:var(--s100);padding:5px 12px;border-radius:99px;font-weight:600}
+h3.q{font-size:16px;font-weight:700;margin:22px 0 4px}
+.sub{font-size:13px;color:var(--s500);margin:0 0 10px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label.l{display:block;font-size:14px;font-weight:600;color:var(--s700);margin-bottom:6px}
+.in{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--s300);background:#fff;outline:none;font-size:15px;transition:.15s}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.sec{padding-top:18px;margin-top:18px;border-top:1px solid var(--s100)}
+.opt{text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--s200);background:#fff;transition:.15s}
+.opt:hover{border-color:var(--s300)}.opt.on{border-color:var(--acc);background:rgba(239,246,255,.8);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.opt b{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.opt small{display:block;color:var(--s500);font-size:12px;margin-top:3px}
+.opt .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--s300);background:#fff}.opt.on .dot{border:4px solid var(--acc)}
+.chk{padding:11px 14px;border-radius:12px;border:1px solid var(--s300);background:#fff;color:var(--s700);font-size:14px;font-weight:600;text-align:left;display:flex;gap:10px;align-items:center}
+.chk:hover{background:var(--s50)}.chk.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chk i{width:17px;height:17px;border-radius:4px;border:1px solid var(--s300);background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;flex:none;color:#fff}.chk.on i{background:var(--acc);border-color:var(--acc)}
+.call{display:flex;gap:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
+.call.hide,.hide{display:none}
+.nextrow{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{padding:11px 22px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-size:15px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1);transition:.15s}
+.btn:hover{background:var(--acc)}.btn.a{background:var(--acc)}.btn.a:hover{background:var(--acch)}
+.btn.o{background:#fff;color:var(--s700);border:1px solid var(--s300)}.btn.o:hover{background:var(--s50)}
+.btn.s{padding:7px 14px;font-size:13px}
+/* 題目 */
+.note-bar{background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.fbar .in{max-width:420px}
+.fb{padding:8px 14px;border-radius:12px;border:1px solid var(--s300);background:#fff;color:var(--s700);font-size:13px;font-weight:700}
+.fb:hover{background:var(--s50)}.fb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fb.r{color:#be123c;border-color:#fda4af}.fb.r:hover{background:#fff1f2}.fb.r.on{background:var(--risk);color:#fff;border-color:var(--risk)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--s100)}
+.pills button{padding:6px 12px;border-radius:8px;border:0;background:var(--s100);color:var(--s700);font-size:13px;font-weight:600}
+.pills button:hover{background:var(--s200)}.pills button.on{background:var(--acc);color:#fff}.pills button.all.on{background:var(--navy)}
+.pills span{opacity:.7;margin-left:3px}
+.sh{background:var(--s50);padding:14px 22px;border-bottom:1px solid var(--s200);display:flex;justify-content:space-between;align-items:center}
+.sh h3{margin:0;font-size:18px}.sh span{font-size:12px;color:var(--s500);font-weight:600}
+.pre{margin:16px 22px 0;padding:12px 14px;background:#eff6ff;border-radius:12px;font-size:14px}
+.qi{padding:16px 22px;border-top:1px solid var(--s100)}.qi:first-of-type{border-top:0}
+.qi:hover{background:rgba(248,250,252,.8)}
+.qr{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.qt{flex:1 1 320px;display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.code{background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;flex:none;margin-top:3px}
+.sb{display:flex;flex-wrap:wrap;gap:6px}
+.sb button{padding:8px 13px;border-radius:9px;border:1px solid;background:#fff;font-size:14px;font-weight:700;transition:.1s}
+.sb button:active{transform:scale(.97)}
+.sb .u{color:#047857;border-color:#a7f3d0}.sb .u:hover{background:#ecfdf5}.sb .u.on{background:var(--safe);border-color:var(--safe);color:#fff}
+.sb .w{color:#b45309;border-color:#fde68a}.sb .w:hover{background:#fffbeb}.sb .w.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.sb .n{color:#be123c;border-color:#fecdd3}.sb .n:hover{background:#fff1f2}.sb .n.on{background:var(--risk);border-color:var(--risk);color:#fff}
+.sb .x{color:var(--s600);border-color:var(--s300)}.sb .x:hover{background:var(--s100)}.sb .x.on{background:var(--s600);border-color:var(--s600);color:#fff}
+.nl{margin:8px 0 0 38px}
+.nl a{font-size:12px;font-weight:700;color:var(--acc);cursor:pointer}.nl a:hover{text-decoration:underline}
+.nl input{margin-top:6px;width:100%;padding:8px 12px;border-radius:9px;border:1px solid var(--s300);background:rgba(239,246,255,.3);font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--s500);font-weight:600}
+.opts label{margin-right:18px;white-space:nowrap;cursor:pointer;display:inline-block;padding:4px 0}
+.opts input{width:19px;height:19px;vertical-align:-4px;accent-color:var(--acc)}
+/* 結果 */
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px}
+.kpi{border-radius:16px;padding:16px;border:1px solid;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.kpi small{display:block;font-size:12px;font-weight:700}.kpi b{font-size:32px;font-weight:800;line-height:1.2}
+.k0{background:#fff;border-color:var(--s200)}.k0 small{color:var(--s500)}.k0 b{color:var(--navy)}
+.ku{background:#ecfdf5;border-color:#a7f3d0}.ku small{color:#047857}.ku b{color:var(--safe)}
+.kw{background:#fffbeb;border-color:#fde68a}.kw small{color:#92400e}.kw b{color:var(--warn)}
+.kn{background:#fff1f2;border-color:#fecdd3}.kn small{color:#be123c}.kn b{color:var(--risk)}
+.kx{background:var(--s100);border-color:var(--s300)}.kx small{color:var(--s600)}.kx b{color:var(--s700)}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;font-weight:700}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.chart .r{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;padding:7px 0}
+.chart .r span{font-size:14px;font-weight:600;color:var(--s700)}
+.chart .b{height:22px;background:var(--s100);border-radius:6px;display:flex;overflow:hidden}
+.chart .b i{display:block;height:100%;border-right:2px solid #fff}.chart .r em{font-style:normal;text-align:right;font-weight:800}
+table{width:100%;border-collapse:collapse}
+th{background:var(--s50);color:var(--s600);font-size:12px;font-weight:700;padding:11px 14px;text-align:left;border-bottom:1px solid var(--s200)}
+td{padding:11px 14px;border-bottom:1px solid var(--s100);font-size:14px;vertical-align:middle}
+tr:hover td{background:rgba(248,250,252,.7)}
+.badge{display:inline-block;padding:2px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid;margin:1px 2px}
+.b-u{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.b-w{background:#fffbeb;color:#b45309;border-color:#fde68a}.b-n{background:#fff1f2;color:#be123c;border-color:#fecdd3}.b-x{background:var(--s100);color:var(--s600);border-color:var(--s300)}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cta h2{margin:6px 0;font-size:22px}.cta p{margin:0;color:var(--s300);font-size:14px;max-width:640px}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;background:rgba(59,130,246,.2);color:#bfdbfe;border:1px solid rgba(96,165,250,.3);font-size:12px;font-weight:700}
+/* 輔導 */
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plan{border:2px solid var(--s200);border-radius:14px;padding:16px;background:#fff;cursor:pointer;position:relative;transition:.15s}
+.plan:hover{border-color:var(--s300)}.plan.on{border-color:var(--acc);background:#eff6ff}
+.plan h4{margin:0 0 4px;font-size:17px}.plan p{margin:2px 0;font-size:14px}.plan .f{font-size:12px;color:var(--s500)}
+.plan .rec{position:absolute;top:12px;right:12px;background:var(--risk);color:#fff;font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px}
+.prog{height:14px;background:var(--s200);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+td select,td input{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--s300);font-size:14px;background:#fff}
+tr.st0 td{background:#fff}tr.st1 td{background:#eff6ff}tr.st2 td{background:#fffbeb}tr.st3 td{background:#fff7ed}tr.st4 td{background:#ecfdf5}
+.over{color:var(--risk);font-weight:700}
+.log{list-style:none;padding:0;margin:14px 0 0}.log li{padding:9px 0;border-top:1px solid var(--s100);font-size:15px}.log b{color:var(--acc);margin-right:8px}
+/* 提示與對話 */
+#toast{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transform:translateY(14px);pointer-events:none;transition:.25s;border:1px solid var(--s700)}
+#toast.show{opacity:1;transform:none}
+#modal{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+#modal.show{display:flex}
+#modal .m{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#modal h3{margin:0 0 8px;font-size:18px}#modal p{margin:0 0 20px;color:var(--s600);font-size:14px}
+#modal .mb{display:flex;justify-content:flex-end;gap:10px}
+.mini{font-size:12px;color:var(--s500)}
+@media print{header,nav.tabs,.noprint,.nextrow,#toast{display:none!important}.tab{display:none!important}.tab.on{display:block!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(max-width:640px){.chart .r{grid-template-columns:100px 1fr 30px}.nl{margin-left:0}.logo h1{font-size:16px}}
+/* ===== 明亮版覆蓋 ===== */
+:root{--navy:#2563eb}
+body{background:#f3f8ff}
+header{background:#fff;color:var(--s900);border-bottom:1px solid #dbe7f7;box-shadow:0 2px 10px rgba(37,99,235,.08)}
+.logo i{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff}
+.logo p{color:var(--s500)}.logo p b{color:#059669}
+.hbtns select{background:#fff;color:var(--s900);border:1px solid var(--s300)}
+.hb{background:#fff;color:var(--s700);border:1px solid var(--s300)}.hb:hover{background:#eff6ff;border-color:#93c5fd}
+.hb.p{background:var(--acc);color:#fff;border-color:transparent}.hb.p:hover{background:var(--acch)}
+.hb.d{background:#fff1f2;color:#be123c;border-color:#fecdd3}.hb.d:hover{background:#ffe4e6}
+.hprog{border-top:1px solid #e6eefb}
+.pbar span{color:var(--s600)}.pbar b{color:var(--s900)}.pbar .t{background:#dbe7f7}
+.pbar #hPct{color:var(--acc)!important}
+.c-u{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.c-w{background:#fffbeb;color:#b45309;border-color:#fde68a}.c-n{background:#fff1f2;color:#be123c;border-color:#fecdd3}.c-x{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+nav.tabs{border-color:#dbe7f7;box-shadow:0 2px 8px rgba(37,99,235,.06)}
+nav.tabs button.on{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 2px 6px rgba(37,99,235,.3)}
+nav.tabs button:hover{background:#eff6ff}nav.tabs button.on:hover{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.card{border-color:#dbe7f7;box-shadow:0 2px 8px rgba(37,99,235,.05)}
+.sh{background:#f0f6ff;border-bottom-color:#dbe7f7}
+.code{background:#dbeafe;color:#1d4ed8}
+.chk.on{background:var(--acc);border-color:var(--acc)}.chk.on i{background:#fff;color:var(--acc);border-color:#fff}
+.fb.on,.pills button.all.on{background:var(--acc);border-color:var(--acc)}
+.pills button{background:#eef4ff}.pills button:hover{background:#dbeafe}
+.btn{background:var(--acc)}.btn:hover{background:var(--acch)}.btn.o{background:#fff;color:var(--s700)}.btn.o:hover{background:#eff6ff}
+.note-bar,.pre,.call{background:#eff6ff;border-color:#bfdbfe}
+.cta{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.25)}
+.cta p{color:#dbeafe}.tag{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
+.cta .btn.a{background:#fff;color:var(--acc)}.cta .btn.a:hover{background:#eff6ff}
+.cta .btn[id=exOne]{background:rgba(255,255,255,.2)!important;color:#fff}
+.k0 b{color:var(--acc)}
+th{background:#f0f6ff}
+.plan.on{background:#eff6ff}
+#toast{background:#fff;color:var(--s900);border:1px solid #bfdbfe;box-shadow:0 8px 24px rgba(37,99,235,.2)}
+tr.st1 td{background:#eff6ff}#report{display:none}
+@media print{
+ header,main,#toast,#modal{display:none!important}
+ #report{display:block!important;font-size:12px;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #report h1{font-size:20px;margin:0 0 4px;color:#1d4ed8}#report h2{font-size:14px;margin:16px 0 6px;padding-left:8px;border-left:4px solid #2563eb}
+ #report .sub{color:#555;margin:0 0 10px}
+ #report table{width:100%;border-collapse:collapse;margin-bottom:6px}
+ #report th,#report td{border:1px solid #cbd5e1;padding:4px 7px;font-size:11.5px;vertical-align:top;text-align:left}
+ #report th{background:#eaf2ff;color:#1e3a8a}
+ #report tr{break-inside:avoid}#report h2{break-after:avoid}
+
+ #report .b{display:inline-block;padding:0 8px;border-radius:9px;border:1px solid;font-weight:700;font-size:11px;white-space:nowrap}
+ #report .b-u{background:#ecfdf5;color:#047857;border-color:#a7f3d0}#report .b-w{background:#fffbeb;color:#b45309;border-color:#fde68a}#report .b-n{background:#fff1f2;color:#be123c;border-color:#fecdd3}#report .b-x{background:#f1f5f9;color:#475569;border-color:#cbd5e1}#report .b-0{color:#888;border-color:#ddd}
+ html,body{background:#fff!important}
+}</style>
+</head>
+<body>
+<div id="toast"></div><div id="report"></div>
+<div id="modal"><div class="m"><h3 id="m_t"></h3><p id="m_p"></p><div class="mb"><button class="btn o s" id="m_no">取消</button><button class="btn s" id="m_ok" style="background:var(--risk)">確認</button></div></div></div>
+
+<header><div class="hw">
+  <div class="hrow">
+    <div class="logo"><i>📋</i><div><h1>企業勞資糾紛預防盤點</h1><p><span id="hdName">尚未選擇企業</span>　•　<b>● 自動儲存已啟用（只存在這台電腦）</b></p></div></div>
+    <div class="hbtns">
+      <select id="school" aria-label="切換企業"></select>
+      <button class="hb p" id="newSchool">＋ 新增企業</button>
+      <button class="hb" id="exAll">匯出備份</button>
+      <label class="hb" style="cursor:pointer">匯入備份<input type="file" id="im" accept=".json" class="hide"></label>
+      <button class="hb d" id="delSchool">刪除此企業</button>
+    </div>
+  </div>
+  <div class="hprog">
+    <div class="pbar"><span><b id="hAns">0</b> / <span id="hTot">50</span> 題已完成</span><div class="t"><i id="hBar" style="width:0"></i></div><span id="hPct" style="color:#93c5fd">0%</span></div>
+    <div class="cnt"><span class="c-u">有在用：<b id="hU">0</b></span><span class="c-w">沒落實：<b id="hW">0</b></span><span class="c-n">沒有：<b id="hN">0</b></span><span class="c-x">不確定：<b id="hX">0</b></span></div>
+  </div>
+</div></header>
+
+<main>
+<nav class="tabs" id="tabs">
+  <button data-t="p1" class="on"><em>1</em>企業基本資料</button>
+  <button data-t="p2"><em>2</em>八大類盤點問卷</button>
+  <button data-t="p3"><em>3</em>結果與建議</button>
+
+</nav>
+
+<!-- 1 基本資料 -->
+<section class="tab on" id="p1">
+  <div class="card">
+    <div class="ch"><div><h2>一、企業基本資料</h2><p>所有內容自動儲存在這台電腦的瀏覽器，不會上傳。</p></div><span class="pill">供盤點與顧問諮詢準備使用</span></div>
+    <div class="grid">
+      <div><label class="l">企業名稱</label><input class="in" id="f_name" placeholder="例：宏遠實業有限公司"></div>
+      <div><label class="l">產業別</label><select class="in" id="f_industry"><option value="">請選擇產業別</option><option>零售業</option><option>食品業</option><option>服務業</option><option>製造業</option><option>其他</option></select><input class="in hide" id="f_industryOther" placeholder="請輸入其他產業別" style="margin-top:8px"></div>
+      <div><label class="l">填寫人姓名與職稱</label><input class="in" id="f_who" placeholder="例：王大明／負責人"></div>
+      <div><label class="l">填寫日期</label><input class="in" type="date" id="f_date"></div>
+      
+      <div><label class="l">聯絡電話／Email／LINE</label><input class="in" id="f_contact"></div>
+    </div>
+    <div class="sec"><h3 class="q" style="margin-top:0">A2 員工人數規模</h3><p class="sub">請包含全體正職、兼職、計時及臨時員工。「公司全部大概幾位同仁？包括行政、現場人員、司機和兼職。」</p>
+      <div class="grid3" id="hc"></div><div class="call hide" id="callout"><span>ℹ️</span><div id="calloutT"></div></div></div>
+    <div class="sec"><h3 class="q" style="margin-top:0">A3 人力與上班方式</h3>
+      <div class="grid3">
+        <div><label class="l">正職人數</label><input class="in" type="number" id="f_regular"></div>
+        <div><label class="l">兼職人數</label><input class="in" type="number" id="f_part"></div>
+        <div><label class="l">上班時間（早上～晚上，幾點）</label><div style="display:flex;gap:8px;align-items:center"><input class="in" type="number" id="f_t1" placeholder="8"> ～ <input class="in" type="number" id="f_t2" placeholder="18"></div></div>
+      </div>
+      <p class="sub" style="margin-top:14px">排班方式</p><div class="grid3" id="shift"></div></div>
+    <div class="sec"><h3 class="q" style="margin-top:0">A4 人事與薪資日常負責人（可複選）</h3><p class="sub">「公司的人事、薪資、勞健保，平常是誰在負責？」</p>
+      <div class="grid3" id="hr"></div></div>
+    <div class="nextrow"><span></span><button class="btn" onclick="show('p2')">前往二、八大類盤點問卷 →</button></div>
+  </div>
+</section>
+
+<!-- 2 問卷 -->
+<section class="tab" id="p2">
+  <div class="note-bar">問法一律是「公司裡有沒有＿＿？」請逐題點選：<b>有，有在用</b>（制度完整、固定執行）、<b>有，沒落實</b>（有格式或規定，但沒有固定在用）、<b>沒有</b>、<b>不確定</b>。再點一次同一個按鈕可取消。不是檢查，也沒有對錯。</div>
+  <div class="card" style="padding:16px">
+    <div class="fbar">
+      <input class="in" id="search" placeholder="搜尋題號或關鍵字（例：加班、契約、B1、LINE）…">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="fb" id="fUn">只看未填寫</button><button class="fb r" id="fGap">只看缺口（沒落實／沒有／不確定）</button></div>
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+  <div id="qs"></div>
+  <div id="extra">
+    <div class="card">
+      <div class="ch"><div><h2>補充說明</h2><p>整體狀況、負責人特別提到的事，或想提醒顧問的地方（選填）。</p></div></div>
+      <textarea class="in" id="extraNote" rows="5" placeholder="例如：公司近期預計擴編、曾發生過的爭議、希望優先處理的項目…"></textarea>
+    </div>
+  </div>
+  <div class="nextrow"><button class="btn o" onclick="show('p1')">← 返回基本資料</button><button class="btn" onclick="show('p3')">前往三、結果與建議 →</button></div>
+</section>
+
+<!-- 3 結果 -->
+<section class="tab" id="p3">
+  <div class="cta"><div><span class="tag">盤點完成後</span><h2 id="rTitle">盤點結果</h2><p>填寫完成後，可匯出 PDF（方便閱讀、列印）或 JSON（原始資料，可回傳給顧問、日後匯入）。</p></div>
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn a" id="exPdf">匯出 PDF</button><button class="btn" style="background:rgba(255,255,255,.2)" id="exOne">匯出 JSON</button></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <div class="ch"><div><h2>八大類別現況分佈</h2><p>每條代表該類別所有題目的作答狀況</p></div>
+      <div class="lg"><span><i style="background:var(--safe)"></i>有，有在用</span><span><i style="background:var(--warn)"></i>沒落實</span><span><i style="background:var(--risk)"></i>沒有</span><span><i style="background:var(--s500)"></i>不確定</span></div></div>
+    <div class="chart" id="chart"></div>
+  </div>
+  <div class="card"><div class="ch"><div><h2>重點摘要</h2></div></div><div id="rPlan"></div></div>
+  <div class="card flush">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--s200);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><div><h2 style="font-size:19px;margin:0">待留意項目清單</h2><p class="sub" style="margin:2px 0 0">所有標記為「沒落實」、「沒有」或「不確定」的題目</p></div><span class="badge b-n" id="gapCnt" style="align-self:center">共 0 項</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th style="width:80px">題號</th><th style="width:140px">類別</th><th>盤點項目</th><th style="width:120px">狀態</th><th style="width:25%">備註</th></tr></thead><tbody id="gapBody"></tbody></table></div>
+  </div>
+  <div class="nextrow noprint"><button class="btn o" onclick="show('p2')">← 返回問卷修改</button><button class="btn a" id="exPdf2">匯出 PDF</button></div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+const CATS=[
+ {id:"B",name:"一、到職與契約",short:"到職與契約"},{id:"C",name:"二、工時與出勤",short:"工時與出勤"},{id:"D",name:"三、薪資與給假",short:"薪資與給假"},{id:"E",name:"四、績效與獎懲",short:"績效與獎懲"},
+ {id:"F",name:"五、離職與資遣",short:"離職與資遣"},{id:"G",name:"六、職災與受傷",short:"職災與受傷"},{id:"H",name:"七、申訴與保護",short:"申訴與保護"},
+ {id:"I",name:"八、爭議應變",short:"爭議應變"}];
+const QS=[
+["B1","書面勞動契約(工作內容、工時、薪資、終止條件寫清楚)"],
+["B2","兼職、計時、臨時人員的書面契約"],
+["B3","外部合作或承攬人員契約(清楚區分承攬或僱傭)"],
+["B4","進用前的資格與背景查核紀錄"],
+["B5","到職檢核表(勞健保加保、勞退提繳、證照與資料查核)"],
+["B6","留任或培訓費用約定書(違約金條款經過法規檢視)"],
+["B7","工作規則或員工手冊(30人以上須報主管機關核備)"],
+["C1","出勤紀錄系統(逐日記到分鐘，保存5年)"],
+["C2","排班表(含輪值與休息時間安排)"],
+["C3","加班申請與核准單"],
+["C4","加班費、補休的計算規定"],
+["C5","勞資會議紀錄(加班、彈性工時的同意)"],
+["C6","國定假日出勤的同意與對調紀錄"],
+["C7","下班後工作聯繫規範(LINE群組使用規則)"],
+["D1","薪資結構說明(底薪、津貼、全勤、加班費分開列)"],
+["D2","每月薪資明細單(給員工，含各項計算方式)"],
+["D3","工資清冊(保存5年)"],
+["D4","請假規則與請假單(含生理假、家庭照顧假、公傷病假)"],
+["D5","特休排定與年度結算紀錄"],
+["D6","勞健保、勞退投保薪資的年度檢核"],
+["D7","調薪辦法或績效調薪標準"],
+["D8","停業、不可抗力或淡旺季期間的薪資處理規定"],
+["E1","成文的獎懲辦法，員工都知道"],
+["E2","績效考核表"],
+["E3","績效面談紀錄表(雙方簽名)"],
+["E4","改善計畫與追蹤紀錄"],
+["E5","書面警告、懲處通知的格式"],
+["E6","重大違紀或不當行為的通報與調查流程"],
+["F1","離職申請書"],
+["F2","交接清單"],
+["F3","離職結算單(薪資、加班費、未休特休，雙方簽認)"],
+["F4","離職面談紀錄"],
+["F5","服務證明書格式"],
+["F6","資遣作業流程(預告期、資遣費試算、資遣通報)"],
+["G1","職業災害處理流程(就醫、通報、紀錄)"],
+["G2","公傷病假與補償作業規定"],
+["G3","安全衛生工作守則"],
+["G4","雇主補償責任的保險規劃(雇主責任險或團體保險)"],
+["H1","職場霸凌申訴管道，並公開揭示(10人以上)"],
+["H2","職場霸凌防治、申訴及懲處規範(30人以上)"],
+["H3","性騷擾申訴管道，並公開揭示(10人以上)"],
+["H4","性騷擾防治措施、申訴及懲戒規範(30人以上)"],
+["H7","申訴處理紀錄與保密規範"],
+["I1","勞資爭議應變流程(收到申訴或調解通知時，誰處理、怎麼處理)"],
+["I2","人事文件集中保存(契約、出勤、薪資、面談紀錄)"],
+["I3","固定諮詢的勞資顧問或律師"],
+["I4","法規更新追蹤(最低工資、國定假日、新法上路)"],
+["I5","每年一次的制度檢視"]
+].map(a=>({code:a[0],cat:a[0][0],text:a[1]}));
+const QN={};QS.forEach(q=>QN[q.code]=q);const CM={};CATS.forEach(c=>CM[c.id]=c);
+const ST={u:{l:"有，有在用",b:"b-u",c:"#059669"},w:{l:"有，沒落實",b:"b-w",c:"#d97706"},n:{l:"沒有",b:"b-n",c:"#e11d48"},x:{l:"不確定",b:"b-x",c:"#64748b"}};
+const HC=[["9人以下","9 人以下","微型團隊，適用基礎勞基法規定"],["10-29人","10–29 人","達 10 人申訴管道揭示門檻"],["30人以上","30 人以上","達 30 人工作規則核備與防治規範門檻"]];
+const SHIFT=["固定班","輪班","彈性工時"];
+const HROWN=["負責人自己","行政人員兼辦","專職人資","委外會計師或記帳士"];
+/* ---- 資料 ---- */
+const KEY="ent_prevent_v1";
+function newRec(){return {meta:{hrOwners:[]},ans:{},notes:{},sel:{},post:{},plan:0,prog:{},log:[]}}
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){DB=null}
+if(!DB||!DB.list)DB={cur:null,list:{}};
+function uid(){return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+if(!DB.cur||!DB.list[DB.cur]){const k=Object.keys(DB.list);if(k.length)DB.cur=k[0];else{const id=uid();DB.list[id]=newRec();DB.cur=id}}
+function fix(r){const d=newRec();Object.keys(d).forEach(k=>{if(r[k]==null)r[k]=d[k]});if(!Array.isArray(r.meta.hrOwners))r.meta.hrOwners=[];return r}
+Object.keys(DB.list).forEach(k=>fix(DB.list[k]));
+function rec(){return DB.list[DB.cur]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast("儲存失敗，請匯出備份")}}
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function ask(title,msg,ok){$("m_t").textContent=title;$("m_p").textContent=msg;$("modal").classList.add("show");$("m_no").onclick=()=>$("modal").classList.remove("show");$("m_ok").onclick=()=>{$("modal").classList.remove("show");ok()}}
+const today=()=>new Date().toISOString().slice(0,10);
+/* ---- 統計 ---- */
+function counts(){const r=rec(),c={u:0,w:0,n:0,x:0,none:0};QS.forEach(q=>{const a=r.ans[q.code];if(a)c[a]++;else c.none++});c.ans=QS.length-c.none;return c}
+function header(){const c=counts(),r=rec();$("hAns").textContent=c.ans;$("hTot").textContent=QS.length;$("hBar").style.width=(c.ans/QS.length*100)+"%";$("hPct").textContent=Math.round(c.ans/QS.length*100)+"%";$("hU").textContent=c.u;$("hW").textContent=c.w;$("hN").textContent=c.n;$("hX").textContent=c.x;$("hdName").textContent=r.meta.name||"尚未填寫企業名稱"}
+
+/* ---- 分頁 ---- */
+function show(t){document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0);if(t==="p3")renderResult();}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+/* ---- 基本資料 ---- */
+const TXT={f_name:"name",f_who:"who",f_date:"date",f_contact:"contact",f_regular:"regular",f_part:"part",f_t1:"t1",f_t2:"t2",f_industryOther:"industryOther"};
+Object.keys(TXT).forEach(id=>$(id).oninput=e=>{rec().meta[TXT[id]]=e.target.value;save();if(id==="f_name"){header();fillSchools()}});
+$("f_industry").onchange=e=>{rec().meta.industry=e.target.value;$("f_industryOther").classList.toggle("hide",e.target.value!=="其他");save()};
+$("extraNote").oninput=e=>{rec().post.extra=e.target.value;save()};function renderBasic(){
+  const m=rec().meta;Object.keys(TXT).forEach(id=>$(id).value=m[TXT[id]]||"");
+  if(!m.date){m.date=today();$("f_date").value=m.date}
+  $("f_industry").value=m.industry||"";$("f_industryOther").classList.toggle("hide",m.industry!=="其他");
+  $("extraNote").value=rec().post.extra||"";
+  $("hc").innerHTML=HC.map(h=>"<button type=button class='opt"+(m.headcount===h[0]?" on":"")+"' data-v='"+h[0]+"'><b>"+h[1]+"<span class=dot></span></b><small>"+h[2]+"</small></button>").join("");
+  $("hc").querySelectorAll("button").forEach(b=>b.onclick=()=>{rec().meta.headcount=b.dataset.v;save();renderBasic()});
+  $("shift").innerHTML=SHIFT.map(h=>"<button type=button class='opt"+(m.shift===h?" on":"")+"' data-v='"+h+"'><b>"+h+"<span class=dot></span></b></button>").join("");
+  $("shift").querySelectorAll("button").forEach(b=>b.onclick=()=>{rec().meta.shift=m.shift===b.dataset.v?"":b.dataset.v;save();renderBasic()});
+  $("hr").innerHTML=HROWN.map(h=>{const on=m.hrOwners.includes(h);return "<button type=button class='chk"+(on?" on":"")+"' data-v='"+h+"'><i>"+(on?"✓":"")+"</i>"+h+"</button>"}).join("");
+  $("hr").querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=rec().meta.hrOwners,v=b.dataset.v;rec().meta.hrOwners=a.includes(v)?a.filter(x=>x!==v):a.concat(v);save();renderBasic()});
+  const c=$("callout"),t=$("calloutT");
+  if(m.headcount==="10-29人"){c.classList.remove("hide");t.innerHTML="<b>法定門檻提醒（10–29 人）：</b>員工達 10 人以上，須設立並公開揭示職場霸凌與性騷擾申訴管道（題號 H1、H3）。"}
+  else if(m.headcount==="30人以上"){c.classList.remove("hide");t.innerHTML="<b>法定門檻提醒（30 人以上）：</b>須訂定並報請主管機關核備工作規則（B7），並訂定職場霸凌防治、申訴及懲處規範（H2）與性騷擾防治措施、申訴及懲戒規範（H4），且公開揭示（H1、H3）。"}
+  else c.classList.add("hide");
+}
+/* ---- 問卷 ---- */
+let fCat="ALL",fUn=false,fGap=false;
+function renderPills(){const r=rec();let h="<button class='all"+(fCat==="ALL"?" on":"")+"' data-c=ALL>全部<span>"+counts().ans+"/"+QS.length+"</span></button>";
+  CATS.forEach(c=>{const qs=QS.filter(q=>q.cat===c.id),a=qs.filter(q=>r.ans[q.code]).length;h+="<button class='"+(fCat===c.id?"on":"")+"' data-c='"+c.id+"'>"+c.short+"<span>"+a+"/"+qs.length+"</span></button>"});
+  $("pills").innerHTML=h;$("pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{fCat=b.dataset.c;renderPills();renderQs()})}
+function renderQs(){
+  const r=rec(),kw=$("search").value.trim().toLowerCase();let html="",n=0;
+  (fCat==="ALL"?CATS:CATS.filter(c=>c.id===fCat)).forEach(c=>{
+    let qs=QS.filter(q=>q.cat===c.id);
+    if(fUn)qs=qs.filter(q=>!r.ans[q.code]);if(fGap)qs=qs.filter(q=>["w","n","x"].includes(r.ans[q.code]));
+    if(kw)qs=qs.filter(q=>q.code.toLowerCase().includes(kw)||q.text.toLowerCase().includes(kw));
+    if(!qs.length)return;n+=qs.length;
+    html+="<div class='card flush'><div class='sh'><h3>"+c.name+"</h3><span>顯示 "+qs.length+" 題</span></div>"+(c.pre?"<div class=pre>"+c.pre+"</div>":"");
+    qs.forEach(q=>{const a=r.ans[q.code]||"",note=r.notes[q.code]||"";
+      html+="<div class=qi><div class=qr><div class=qt><span class=code>"+q.code+"</span><span>"+esc(q.text)+"</span></div><div class=sb>"+
+      ["u","w","n","x"].map(k=>"<button type=button class='"+k+(a===k?" on":"")+"' data-q='"+q.code+"' data-a='"+k+"'>"+ST[k].l+"</button>").join("")+"</div></div>"+
+      "<div class=nl><a data-nt='"+q.code+"'>"+(note?"備註（已填寫，點擊展開／收合）":"＋ 補充說明／備註")+"</a><div id='nw_"+q.code+"' class='"+(note?"":"hide")+"'><input data-ni='"+q.code+"' value='"+esc(note)+"' placeholder='選填：目前作法、疑問或想提醒顧問的地方…'></div></div></div>"});
+    html+="</div>"});
+  $("qs").innerHTML=n?html:"<div class='card empty'>目前篩選條件下沒有符合的題目。</div>";
+  $("extra").classList.toggle("hide",fCat!=="ALL"||fUn||fGap||!!kw);
+  $("qs").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const q=b.dataset.q,a=b.dataset.a;rec().ans[q]=rec().ans[q]===a?"":a;if(!rec().ans[q])delete rec().ans[q];save();header();renderPills();renderQs()});
+  $("qs").querySelectorAll("[data-nt]").forEach(a=>a.onclick=()=>$("nw_"+a.dataset.nt).classList.toggle("hide"));
+  $("qs").querySelectorAll("[data-ni]").forEach(i=>i.oninput=()=>{rec().notes[i.dataset.ni]=i.value;save()})}
+$("search").oninput=renderQs;
+$("fUn").onclick=()=>{fUn=!fUn;if(fUn)fGap=false;$("fUn").classList.toggle("on",fUn);$("fGap").classList.toggle("on",fGap);renderQs()};
+$("fGap").onclick=()=>{fGap=!fGap;if(fGap)fUn=false;$("fUn").classList.toggle("on",fUn);$("fGap").classList.toggle("on",fGap);renderQs()};
+/* ---- 結果 ---- */
+function renderResult(){
+  const r=rec(),c=counts();$("rTitle").textContent=(r.meta.name||"（未填企業名稱）")+"　盤點結果"+(r.meta.date?"（"+r.meta.date+"）":"");
+  $("kpis").innerHTML="<div class='kpi k0'><small>已完成題數</small><b>"+c.ans+"</b> <span class=mini>/ "+QS.length+"</span></div><div class='kpi ku'><small>有，有在用</small><b>"+c.u+"</b></div><div class='kpi kw'><small>有，沒落實</small><b>"+c.w+"</b></div><div class='kpi kn'><small>沒有</small><b>"+c.n+"</b></div><div class='kpi kx'><small>不確定</small><b>"+c.x+"</b></div>";
+  let ch="",worst="",wv=-1;
+  CATS.forEach(cat=>{const qs=QS.filter(q=>q.cat===cat.id),k={u:0,w:0,n:0,x:0};qs.forEach(q=>{const a=r.ans[q.code];if(a)k[a]++});const gp=k.w+k.n+k.x;if(gp>wv){wv=gp;worst=cat.name}
+    const seg=(v,col)=>v?"<i style='width:"+(v/qs.length*100)+"%;background:"+col+"'></i>":"";
+    ch+="<div class=r><span>"+cat.short+"</span><div class=b>"+seg(k.u,ST.u.c)+seg(k.w,ST.w.c)+seg(k.n,ST.n.c)+seg(k.x,ST.x.c)+"</div><em style='color:"+(gp?"var(--risk)":"var(--s400)")+"'>"+gp+"</em></div>"});
+  $("chart").innerHTML=ch+"<p class=mini style='margin:8px 0 0'>右側數字＝該類別需補強題數（沒落實＋沒有＋不確定）；灰色空白＝尚未回答。</p>";
+  let ph="<p>缺口最多的類別：<b>"+esc(worst)+"</b>"+(wv?"（"+wv+" 項）":"（目前沒有缺口）")+"。</p>"+(r.post.extra?"<p><b>補充說明：</b><br>"+esc(r.post.extra).replace(/\n/g,"<br>")+"</p>":"");
+  if(!c.ans)ph="<p class=mini>還沒有回答。請先到「2 八大類盤點問卷」作答。</p>";
+  $("rPlan").innerHTML=ph;  const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));$("gapCnt").textContent="共 "+gaps.length+" 項";
+  $("gapBody").innerHTML=gaps.length?gaps.map(q=>{const a=r.ans[q.code];return "<tr><td><span class=code>"+q.code+"</span></td><td>"+CM[q.cat].short+"</td><td>"+esc(q.text)+"</td><td><span class='badge "+ST[a].b+"'>"+ST[a].l+"</span></td><td class=mini>"+(r.notes[q.code]?esc(r.notes[q.code]):"—")+"</td></tr>"}).join(""):"<tr><td colspan=5 class=empty>目前沒有標記為缺口的項目。</td></tr>";
+}
+/* ---- 匯出 PDF / JSON ---- */
+function renderReport(){
+  const r=rec(),m=r.meta,c=counts();
+  const hc=(HC.find(h=>h[0]===m.headcount)||[])[1]||"—",ind=m.industry==="其他"?(m.industryOther||"其他"):(m.industry||"—");
+  const kv=(a,b)=>"<th>"+a+"</th><td>"+(b?esc(b):"—")+"</td>",row=(a,b,c,d)=>"<tr>"+kv(a,b)+kv(c,d)+"</tr>";
+  let h="<h1>企業勞資糾紛預防盤點結果</h1><p class=sub>產出日期："+today()+"　｜　資料僅供盤點與顧問諮詢準備使用</p>";
+  h+="<h2>企業基本資料</h2><table class=kv>"+row("企業名稱",m.name,"產業別",ind)+row("填寫人／職稱",m.who,"填寫日期",m.date)+row("聯絡方式",m.contact,"員工人數規模",hc)+row("人力",(m.regular?"正職 "+m.regular+" 人":"")+(m.part?"　兼職 "+m.part+" 人":""),"上班時間",(m.t1||m.t2)?(m.t1||"")+" 點～"+(m.t2||"")+" 點":"")+row("排班方式",m.shift,"人事薪資負責人",(m.hrOwners||[]).join("、"))+"</table>";
+  h+="<h2>盤點摘要</h2><table><tr><th>已完成</th><th>有，有在用</th><th>有，沒落實</th><th>沒有</th><th>不確定</th><th>未回答</th></tr><tr><td>"+c.ans+" / "+QS.length+"</td><td>"+c.u+"</td><td>"+c.w+"</td><td>"+c.n+"</td><td>"+c.x+"</td><td>"+c.none+"</td></tr></table>";
+  h+="<table><tr><th>類別</th><th>有在用</th><th>沒落實</th><th>沒有</th><th>不確定</th><th>未回答</th><th>需補強</th></tr>";
+  CATS.forEach(cat=>{const k={u:0,w:0,n:0,x:0,z:0};QS.filter(q=>q.cat===cat.id).forEach(q=>{const a=r.ans[q.code];if(a)k[a]++;else k.z++});h+="<tr><td>"+cat.name+"</td><td>"+k.u+"</td><td>"+k.w+"</td><td>"+k.n+"</td><td>"+k.x+"</td><td>"+k.z+"</td><td><b>"+(k.w+k.n+k.x)+"</b></td></tr>"});
+  h+="</table>";
+  if(r.post.extra)h+="<h2>補充說明</h2><p style='white-space:pre-wrap;margin:0'>"+esc(r.post.extra)+"</p>";
+  const gaps=QS.filter(q=>["w","n","x"].includes(r.ans[q.code]));
+  h+="<h2>待留意項目（共 "+gaps.length+" 項）</h2>";
+  h+=gaps.length?"<table><tr><th style='width:7%'>題號</th><th style='width:18%'>類別</th><th>盤點項目</th><th style='width:11%'>狀態</th><th style='width:20%'>備註</th></tr>"+gaps.map(q=>{const a=r.ans[q.code];return "<tr><td>"+q.code+"</td><td>"+CM[q.cat].short+"</td><td>"+esc(q.text)+"</td><td><span class='b "+ST[a].b+"'>"+ST[a].l+"</span></td><td>"+esc(r.notes[q.code]||"")+"</td></tr>"}).join("")+"</table>":"<p>目前沒有標記為缺口的項目。</p>";
+  h+="<h2>全部題目填答明細</h2>";
+  CATS.forEach(cat=>{h+="<table><tr><th colspan=4 style='background:#dbeafe'>"+cat.name+"</th></tr><tr><th style='width:7%'>題號</th><th>盤點項目</th><th style='width:11%'>填答</th><th style='width:20%'>備註</th></tr>"+QS.filter(q=>q.cat===cat.id).map(q=>{const a=r.ans[q.code];return "<tr><td>"+q.code+"</td><td>"+esc(q.text)+"</td><td>"+(a?"<span class='b "+ST[a].b+"'>"+ST[a].l+"</span>":"<span class='b b-0'>未回答</span>")+"</td><td>"+esc(r.notes[q.code]||"")+"</td></tr>"}).join("")+"</table>"});
+  $("report").innerHTML=h;
+}
+window.addEventListener("beforeprint",renderReport);
+function exportPdf(){renderReport();const old=document.title;document.title="企業勞資盤點_"+(rec().meta.name||"企業")+"_"+today();toast("請在列印視窗選「另存為 PDF」");setTimeout(()=>{window.print();document.title=old},300)}
+$("exPdf").onclick=exportPdf;$("exPdf2").onclick=exportPdf;
+/* ---- 企業管理與備份 ---- */
+function fillSchools(){const s=$("school");s.innerHTML="";Object.keys(DB.list).forEach(id=>{const o=document.createElement("option");o.value=id;o.textContent=DB.list[id].meta.name||"（未命名企業）";if(id===DB.cur)o.selected=true;s.appendChild(o)})}
+$("school").onchange=e=>{DB.cur=e.target.value;save();loadAll()};
+$("newSchool").onclick=()=>{const id=uid();DB.list[id]=newRec();DB.cur=id;save();loadAll();show("p1");toast("已新增企業")};
+$("delSchool").onclick=()=>ask("確認刪除此企業？","將刪除「"+(rec().meta.name||"（未命名企業）")+"」的全部資料，無法復原。建議先匯出備份。",()=>{delete DB.list[DB.cur];const k=Object.keys(DB.list);if(!k.length){const id=uid();DB.list[id]=newRec();DB.cur=id}else DB.cur=k[0];save();loadAll();toast("已刪除")});
+function dl(name,obj){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}));a.download=name;a.click();toast("已匯出："+name)}
+const exAll=()=>dl("企業盤點備份_全部_"+today()+".json",DB);
+$("exAll").onclick=exAll;
+$("exOne").onclick=()=>dl("企業盤點_JSON_"+(rec().meta.name||"企業")+"_"+today()+".json",{cur:DB.cur,list:{[DB.cur]:rec()}});
+$("im").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.list)throw 0;let n=0;Object.keys(d.list).forEach(id=>{const nid=DB.list[id]?uid():id;DB.list[nid]=fix(d.list[id]);DB.cur=nid;n++});save();loadAll();toast("已匯入 "+n+" 間企業")}catch(x){toast("這不是有效的備份檔")}};rd.readAsText(f);e.target.value=""};
+function loadAll(){fillSchools();header();renderBasic();renderPills();renderQs();}
+loadAll();
+</script>
+</body>
+</html>
